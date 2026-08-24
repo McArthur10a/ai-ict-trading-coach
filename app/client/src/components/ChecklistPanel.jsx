@@ -11,6 +11,14 @@ const CHECKLIST_FIELDS = [
   { key: 'fomo', label: 'FOMO' },
 ];
 
+function getNextField(checklist) {
+  if (!checklist || checklist.sweepLiquidez === false) return null;
+  for (const { key } of CHECKLIST_FIELDS) {
+    if (checklist[key] === undefined) return key;
+  }
+  return null;
+}
+
 function formatValue(value) {
   if (value === true) return 'Sí';
   if (value === false) return 'No';
@@ -35,4 +43,4 @@ function ChecklistPanel({ checklist }) {
 }
 
 export default ChecklistPanel;
-export { CHECKLIST_FIELDS };
+export { CHECKLIST_FIELDS, getNextField };

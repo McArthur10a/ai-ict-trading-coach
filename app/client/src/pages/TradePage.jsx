@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { getTrade, patchChecklist, sendChatMessage, closeTrade } from '../api/trades';
-import ChecklistPanel from '../components/ChecklistPanel';
+import ChecklistPanel, { getNextField } from '../components/ChecklistPanel';
 import ChatPanel from '../components/ChatPanel';
 import ManualEditPanel from '../components/ManualEditPanel';
 import CloseTradeForm from '../components/CloseTradeForm';
@@ -41,6 +41,7 @@ function TradePage() {
 
   const inProgress = trade.estado === 'en_progreso';
   const needsClose = !inProgress && (trade.resultado === undefined || trade.resultado === null);
+  const nextField = getNextField(trade.checklist);
 
   return (
     <div className="min-h-screen p-8">
@@ -58,7 +59,7 @@ function TradePage() {
       <div className="grid grid-cols-2 gap-6">
         <div>
           <ChecklistPanel checklist={trade.checklist} />
-          {inProgress && <div className="mt-4"><ManualEditPanel onSave={handleManualSave} /></div>}
+          {inProgress && <div className="mt-4"><ManualEditPanel nextField={nextField} onSave={handleManualSave} /></div>}
         </div>
         <div>
           {needsClose ? (
